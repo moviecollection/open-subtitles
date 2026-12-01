@@ -18,9 +18,6 @@ namespace Demo
         private static OpenSubtitlesOptions _options;
         private static OpenSubtitlesService _service;
 
-        private static string _username;
-        private static string _password;
-
         private static string _token;
 
         private static async Task Main(string[] args)
@@ -32,9 +29,6 @@ namespace Demo
             };
 
             _service = new OpenSubtitlesService(_httpClient, _options);
-
-            _username = "your-username";
-            _password = "your-password";
 
             await InitializeMenu();
         }
@@ -106,7 +100,15 @@ Start:
         {
             var result = await _service.GetSubtitleFormatsAsync();
 
-            foreach (var item in result.Data.OutputFormats)
+            Console.WriteLine($"IsSuccessStatusCode: {result.IsSuccessStatusCode}");
+            Console.WriteLine($"StatusCode: {result.StatusCode}");
+
+            if (!result.IsSuccessStatusCode || result.Response?.Data is null)
+            {
+                return;
+            }
+
+            foreach (var item in result.Response.Data.OutputFormats)
             {
                 Console.WriteLine(item);
             }
@@ -122,15 +124,15 @@ Start:
 
             var result = await _service.GetUserInformationAsync(_token);
 
-            Console.WriteLine($"AllowedDownloads: {result.Data.AllowedDownloads}");
-            Console.WriteLine($"Level: {result.Data.Level}");
-            Console.WriteLine($"UserId: {result.Data.UserId}");
-            Console.WriteLine($"ExtInstalled: {result.Data.ExtInstalled}");
-            Console.WriteLine($"Vip: {result.Data.Vip}");
-            Console.WriteLine($"ResetTimeUtc: {result.Data.ResetTimeUtc}");
-            Console.WriteLine($"ResetTime: {result.Data.ResetTime}");
-            Console.WriteLine($"DownloadsCount: {result.Data.DownloadsCount}");
-            Console.WriteLine($"RemainingDownloads: {result.Data.RemainingDownloads}");
+            Console.WriteLine($"AllowedDownloads: {result.Response.Data.AllowedDownloads}");
+            Console.WriteLine($"Level: {result.Response.Data.Level}");
+            Console.WriteLine($"UserId: {result.Response.Data.UserId}");
+            Console.WriteLine($"ExtInstalled: {result.Response.Data.ExtInstalled}");
+            Console.WriteLine($"Vip: {result.Response.Data.Vip}");
+            Console.WriteLine($"ResetTimeUtc: {result.Response.Data.ResetTimeUtc}");
+            Console.WriteLine($"ResetTime: {result.Response.Data.ResetTime}");
+            Console.WriteLine($"DownloadsCount: {result.Response.Data.DownloadsCount}");
+            Console.WriteLine($"RemainingDownloads: {result.Response.Data.RemainingDownloads}");
             Console.WriteLine();
         }
 
@@ -138,7 +140,7 @@ Start:
         {
             var result = await _service.GetSubtitleLanguagesAsync();
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Console.WriteLine($"LanguageCode: {item.LanguageCode}");
                 Console.WriteLine($"LanguageName: {item.LanguageName}");
@@ -154,32 +156,50 @@ Start:
                 return;
             }
 
+            Console.WriteLine("Please enter your username:");
+            var username = Console.ReadLine();
+
+            if (string.IsNullOrEmpty(username))
+            {
+                return;
+            }
+
+            Console.WriteLine("Please enter your password:");
+            var password = Console.ReadLine();
+
+            if (string.IsNullOrEmpty(password))
+            {
+                return;
+            }
+
+            Console.Clear();
+
             var login = new NewLogin
             {
-                Username = _username,
-                Password = _password,
+                Username = username,
+                Password = password,
             };
 
             var result = await _service.LoginAsync(login);
 
-            Console.WriteLine($"Status: {result.Status}");
+            Console.WriteLine($"Status: {result.Response.Status}");
 
-            if (result.Status == 200)
+            if (result.Response.Status == 200)
             {
                 // Login was successful, save the token.
-                _token = result.Token;
+                _token = result.Response.Token;
 
-                Console.WriteLine($"Token: {result.Token}");
-                Console.WriteLine($"AllowedDownloads: {result.User.AllowedDownloads}");
-                Console.WriteLine($"Level: {result.User.Level}");
-                Console.WriteLine($"UserId: {result.User.UserId}");
-                Console.WriteLine($"ExtInstalled: {result.User.ExtInstalled}");
-                Console.WriteLine($"Vip: {result.User.Vip}");
+                Console.WriteLine($"Token: {result.Response.Token}");
+                Console.WriteLine($"AllowedDownloads: {result.Response.User.AllowedDownloads}");
+                Console.WriteLine($"Level: {result.Response.User.Level}");
+                Console.WriteLine($"UserId: {result.Response.User.UserId}");
+                Console.WriteLine($"ExtInstalled: {result.Response.User.ExtInstalled}");
+                Console.WriteLine($"Vip: {result.Response.User.Vip}");
             }
             else
             {
                 // Login failed, show the error message.
-                Console.WriteLine($"Message: {result.Message}");
+                Console.WriteLine($"Message: {result.Response.Message}");
             }
         }
 
@@ -193,8 +213,8 @@ Start:
 
             var logout = await _service.LogoutAsync(_token);
 
-            Console.WriteLine($"Status: {logout.Status}");
-            Console.WriteLine($"Message: {logout.Message}");
+            Console.WriteLine($"Status: {logout.Response.Status}");
+            Console.WriteLine($"Message: {logout.Response.Message}");
 
             _token = string.Empty;
         }
@@ -203,7 +223,7 @@ Start:
         {
             var result = await _service.GetPopularFeaturesAsync();
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Console.WriteLine($"Id: {item.Id}");
                 Console.WriteLine($"Type: {item.Type}");
@@ -225,7 +245,7 @@ Start:
         {
             var result = await _service.GetLatestSubtitlesAsync();
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Print(item);
             }
@@ -235,7 +255,7 @@ Start:
         {
             var result = await _service.GetMostDownloadedSubtitlesAsync();
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Print(item);
             }
@@ -251,7 +271,7 @@ Start:
 
             var result = await _service.SearchSubtitlesAsync(search);
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Print(item);
             }
@@ -266,12 +286,12 @@ Start:
                 Query = Path.GetFileName(filePath),
                 MovieHash = "7f81042ca8139fbc",
                 // MovieHash = OpenSubtitlesHasher.GetFileHash(filePath),
-                Languages = new[] { "en", "fa" },
+                Languages = ["en", "fa"],
             };
 
             var result = await _service.SearchSubtitlesAsync(search);
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Print(item);
             }
@@ -283,12 +303,12 @@ Start:
             {
                 Query = "Iron Man",
                 Year = 2008,
-                Languages = new[] { "en", "fa" },
+                Languages = ["en", "fa"],
             };
 
             var result = await _service.SearchSubtitlesAsync(search);
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Print(item);
             }
@@ -301,12 +321,12 @@ Start:
                 Query = "Rick and Morty",
                 SeasonNumber = 5,
                 EpisodeNumber = 10,
-                Languages = new[] { "en", "fa" },
+                Languages = ["en", "fa"],
             };
 
             var result = await _service.SearchSubtitlesAsync(search);
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Print(item);
             }
@@ -322,7 +342,7 @@ Start:
 
             var result = await _service.SearchFeaturesAsync(search);
 
-            foreach (var item in result.Data)
+            foreach (var item in result.Response.Data)
             {
                 Console.WriteLine($"Id: {item.Id}");
                 Console.WriteLine($"Type: {item.Type}");
@@ -346,21 +366,21 @@ Start:
 
             var result = await _service.GuessitAsync(fileName);
 
-            Console.WriteLine($"Title: {result.Title}");
-            Console.WriteLine($"Year: {result.Year}");
-            Console.WriteLine($"Season: {result.Season}");
-            Console.WriteLine($"Episode: {result.Episode}");
-            Console.WriteLine($"Language: {result.Language}");
-            Console.WriteLine($"SubtitleLanguage: {result.SubtitleLanguage}");
-            Console.WriteLine($"ScreenSize: {result.ScreenSize}");
-            Console.WriteLine($"StreamingService: {result.StreamingService}");
-            Console.WriteLine($"Source: {result.Source}");
-            Console.WriteLine($"Other: {result.Other}");
-            Console.WriteLine($"AudioCodec: {result.AudioCodec}");
-            Console.WriteLine($"AudioChannels: {result.AudioChannels}");
-            Console.WriteLine($"VideoCodec: {result.VideoCodec}");
-            Console.WriteLine($"ReleaseGroup: {result.ReleaseGroup}");
-            Console.WriteLine($"Type: {result.Type}");
+            Console.WriteLine($"Title: {result.Response.Title}");
+            Console.WriteLine($"Year: {result.Response.Year}");
+            Console.WriteLine($"Season: {result.Response.Season}");
+            Console.WriteLine($"Episode: {result.Response.Episode}");
+            Console.WriteLine($"Language: {result.Response.Language}");
+            Console.WriteLine($"SubtitleLanguage: {result.Response.SubtitleLanguage}");
+            Console.WriteLine($"ScreenSize: {result.Response.ScreenSize}");
+            Console.WriteLine($"StreamingService: {result.Response.StreamingService}");
+            Console.WriteLine($"Source: {result.Response.Source}");
+            Console.WriteLine($"Other: {result.Response.Other}");
+            Console.WriteLine($"AudioCodec: {result.Response.AudioCodec}");
+            Console.WriteLine($"AudioChannels: {result.Response.AudioChannels}");
+            Console.WriteLine($"VideoCodec: {result.Response.VideoCodec}");
+            Console.WriteLine($"ReleaseGroup: {result.Response.ReleaseGroup}");
+            Console.WriteLine($"Type: {result.Response.Type}");
 
             Console.WriteLine();
         }
@@ -374,14 +394,14 @@ Start:
 
             var result = await _service.GetSubtitleForDownloadAsync(download, _token);
 
-            Console.WriteLine($"FileName: {result.FileName}");
-            Console.WriteLine($"Requests: {result.Requests}");
-            Console.WriteLine($"Remaining: {result.Remaining}");
-            Console.WriteLine($"Message: {result.Message}");
-            Console.WriteLine($"Link: {result.Link}");
+            Console.WriteLine($"FileName: {result.Response.FileName}");
+            Console.WriteLine($"Requests: {result.Response.Requests}");
+            Console.WriteLine($"Remaining: {result.Response.Remaining}");
+            Console.WriteLine($"Message: {result.Response.Message}");
+            Console.WriteLine($"Link: {result.Response.Link}");
 
             var desktop = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-            var path = Path.Combine(desktop, result.FileName);
+            var path = Path.Combine(desktop, result.Response.FileName);
 
             try
             {
@@ -389,7 +409,7 @@ Start:
                 Console.WriteLine($"Downloading to: {path}");
 
                 var webClient = new WebClient();
-                await webClient.DownloadFileTaskAsync(result.Link, path);
+                await webClient.DownloadFileTaskAsync(result.Response.Link, path);
 
                 Console.WriteLine("Download was successful.");
             }

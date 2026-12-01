@@ -187,6 +187,13 @@ namespace MovieCollection.OpenSubtitles.Models
         [Newtonsoft.Json.JsonProperty("year")]
         public int? Year { get; set; }
     }
+    public class HttpResponse<T>
+    {
+        public HttpResponse() { }
+        public bool IsSuccessStatusCode { get; }
+        public T Response { get; }
+        public System.Net.HttpStatusCode StatusCode { get; }
+    }
     public class Login : MovieCollection.OpenSubtitles.Models.Response
     {
         public Login() { }
@@ -437,17 +444,17 @@ namespace MovieCollection.OpenSubtitles
     public class OpenSubtitlesService
     {
         public OpenSubtitlesService(System.Net.Http.HttpClient httpClient, MovieCollection.OpenSubtitles.OpenSubtitlesOptions options) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>> GetLatestSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>> GetMostDownloadedSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeaturePopular>>>> GetPopularFeaturesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Download> GetSubtitleForDownloadAsync(MovieCollection.OpenSubtitles.Models.NewDownload download, string? token = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Result<MovieCollection.OpenSubtitles.Models.SubtitleFormats>> GetSubtitleFormatsAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.SubtileLanguage>>> GetSubtitleLanguagesAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Result<MovieCollection.OpenSubtitles.Models.UserDetails>> GetUserInformationAsync(string token) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Guessit> GuessitAsync(string fileName) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Login> LoginAsync(MovieCollection.OpenSubtitles.Models.NewLogin login) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Response> LogoutAsync(string token) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeatureSearch>>>> SearchFeaturesAsync(MovieCollection.OpenSubtitles.Models.NewFeatureSearch search) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>> SearchSubtitlesAsync(MovieCollection.OpenSubtitles.Models.NewSubtitleSearch search) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> GetLatestSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> GetMostDownloadedSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeaturePopular>>>>> GetPopularFeaturesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Download>> GetSubtitleForDownloadAsync(MovieCollection.OpenSubtitles.Models.NewDownload download, string? token = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<MovieCollection.OpenSubtitles.Models.SubtitleFormats>>> GetSubtitleFormatsAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.SubtileLanguage>>>> GetSubtitleLanguagesAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<MovieCollection.OpenSubtitles.Models.UserDetails>>> GetUserInformationAsync(string token) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Guessit>> GuessitAsync(string fileName) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Login>> LoginAsync(MovieCollection.OpenSubtitles.Models.NewLogin login) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Response>> LogoutAsync(string token) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeatureSearch>>>>> SearchFeaturesAsync(MovieCollection.OpenSubtitles.Models.NewFeatureSearch search) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> SearchSubtitlesAsync(MovieCollection.OpenSubtitles.Models.NewSubtitleSearch search) { }
     }
 }
