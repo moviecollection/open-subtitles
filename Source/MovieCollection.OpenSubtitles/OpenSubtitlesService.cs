@@ -114,17 +114,17 @@
         /// <summary>
         /// Discover popular features on opensubtitles.com, according to last 30 days downloads.
         /// </summary>
-        /// <param name="languages">The language codes (en, fr).</param>
+        /// <param name="language">Language code, 1 language per query, or "all".</param>
         /// <param name="type">The type (movie or tvshow).</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ListResponse<AttributeResult<FeaturePopular>>>> GetPopularFeaturesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<ListResponse<AttributeResult<FeaturePopular>>>> GetPopularFeaturesAsync(string? language = null, string? type = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
-            if (languages?.Any() == true)
+            if (!string.IsNullOrEmpty(language))
             {
-                parameters.Add("languages", string.Join(",", languages));
+                parameters.Add("language", language);
             }
 
             if (!string.IsNullOrEmpty(type))
@@ -138,17 +138,17 @@
         /// <summary>
         /// Lists 60 latest uploaded subtitles.
         /// </summary>
-        /// <param name="languages">The language codes (en, fr).</param>
+        /// <param name="language">Language code, 1 language per query, or "all".</param>
         /// <param name="type">The type (movie or tvshow).</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> GetLatestSubtitlesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> GetLatestSubtitlesAsync(string? language = null, string? type = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
-            if (languages?.Any() == true)
+            if (!string.IsNullOrEmpty(language))
             {
-                parameters.Add("languages", string.Join(",", languages));
+                parameters.Add("language", language);
             }
 
             if (!string.IsNullOrEmpty(type))
@@ -163,17 +163,17 @@
         /// Discover popular subtitles, according to last 30 days downloads on opensubtitles.com.
         /// This list can be filtered by language code or feature type (movie, episode).
         /// </summary>
-        /// <param name="languages">The language codes (en, fr).</param>
+        /// <param name="language">Language code, 1 language per query, or "all".</param>
         /// <param name="type">The type (movie or tvshow).</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> GetMostDownloadedSubtitlesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> GetMostDownloadedSubtitlesAsync(string? language = null, string? type = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
-            if (languages?.Any() == true)
+            if (!string.IsNullOrEmpty(language))
             {
-                parameters.Add("languages", string.Join(",", languages));
+                parameters.Add("language", language);
             }
 
             if (!string.IsNullOrEmpty(type))
@@ -259,9 +259,11 @@
                 parameters.Add("imdb_id", search.ImdbId);
             }
 
-            if (search.Languages?.Any() == true)
+            if (search.Languages is not null && search.Languages.Count != 0)
             {
-                parameters.Add("languages", string.Join(",", search.Languages));
+                // Languages should be sorted in alphabetical order.
+                var languages = search.Languages.OrderBy(x => x, StringComparer.Ordinal);
+                parameters.Add("languages", string.Join(",", languages));
             }
 
             if (!string.IsNullOrEmpty(search.MachineTranslated))
