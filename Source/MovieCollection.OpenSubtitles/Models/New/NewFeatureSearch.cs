@@ -8,9 +8,21 @@
         public string? Query { get; set; }
 
         /// <summary>
+        /// Gets or sets the type of matching applied to the query:
+        /// start (default), word, exact
+        /// </summary>
+        public string? QueryMatch { get; set; }
+
+        /// <summary>
         /// Gets or sets the feature id.
         /// </summary>
         public int? FeatureId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether it should perform
+        /// search on original title and title alias (translations).
+        /// </summary>
+        public bool? FullSearch { get; set; }
 
         /// <summary>
         /// Gets or sets the imdb id.

@@ -8,7 +8,7 @@
         /// Gets or sets the ai translated value.
         /// </summary>
         /// <remarks>
-        /// exclude, include (default: exclude).
+        /// exclude, include (default: include).
         /// </remarks>
         public string? AiTranslated { get; set; }
 
@@ -24,7 +24,7 @@
         /// Gets or sets the foreign parts only value.
         /// </summary>
         /// <remarks>
-        /// include, only (default: include).
+        /// exclude, include, only (default: include)
         /// </remarks>
         public string? ForeignPartsOnly { get; set; }
 
@@ -148,7 +148,7 @@
         /// <summary>
         /// Gets or sets the user id for user uploads listing (To be used alone).
         /// </summary>
-        public int? UserId { get; set; }
+        public int? UploaderId { get; set; }
 
         /// <summary>
         /// Gets or sets the movie or episode year filter.

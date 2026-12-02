@@ -30,6 +30,10 @@ namespace MovieCollection.OpenSubtitles.Models
         public int Remaining { get; set; }
         [Newtonsoft.Json.JsonProperty("requests")]
         public int Requests { get; set; }
+        [Newtonsoft.Json.JsonProperty("reset_time")]
+        public string? ResetTime { get; set; }
+        [Newtonsoft.Json.JsonProperty("reset_time_utc")]
+        public System.DateTimeOffset? ResetTimeUtc { get; set; }
     }
     public class Episode
     {
@@ -207,6 +211,8 @@ namespace MovieCollection.OpenSubtitles.Models
     public class Login : MovieCollection.OpenSubtitles.Models.Response
     {
         public Login() { }
+        [Newtonsoft.Json.JsonProperty("base_url")]
+        public string? BaseUrl { get; set; }
         [Newtonsoft.Json.JsonProperty("token")]
         public string? Token { get; set; }
         [Newtonsoft.Json.JsonProperty("user")]
@@ -234,8 +240,10 @@ namespace MovieCollection.OpenSubtitles.Models
     {
         public NewFeatureSearch() { }
         public int? FeatureId { get; set; }
+        public bool? FullSearch { get; set; }
         public int? ImdbId { get; set; }
         public string? Query { get; set; }
+        public string? QueryMatch { get; set; }
         public int? TmdbId { get; set; }
         public string? Type { get; set; }
         public int? Year { get; set; }
@@ -272,7 +280,7 @@ namespace MovieCollection.OpenSubtitles.Models
         public int? TmdbId { get; set; }
         public string? TrustedSources { get; set; }
         public string? Type { get; set; }
-        public int? UserId { get; set; }
+        public int? UploaderId { get; set; }
         public int? Year { get; set; }
     }
     public class PagedResponse<T> : MovieCollection.OpenSubtitles.Models.ListResponse<T>
@@ -280,6 +288,8 @@ namespace MovieCollection.OpenSubtitles.Models
         public PagedResponse() { }
         [Newtonsoft.Json.JsonProperty("page")]
         public int Page { get; set; }
+        [Newtonsoft.Json.JsonProperty("per_page")]
+        public int PerPage { get; set; }
         [Newtonsoft.Json.JsonProperty("total_count")]
         public int TotalCount { get; set; }
         [Newtonsoft.Json.JsonProperty("total_pages")]
@@ -405,6 +415,8 @@ namespace MovieCollection.OpenSubtitles.Models
         public User() { }
         [Newtonsoft.Json.JsonProperty("allowed_downloads")]
         public int AllowedDownloads { get; set; }
+        [Newtonsoft.Json.JsonProperty("allowed_translations")]
+        public int AllowedTranslations { get; set; }
         [Newtonsoft.Json.JsonProperty("ext_installed")]
         public bool ExtInstalled { get; set; }
         [Newtonsoft.Json.JsonProperty("level")]
@@ -421,10 +433,8 @@ namespace MovieCollection.OpenSubtitles.Models
         public int DownloadsCount { get; set; }
         [Newtonsoft.Json.JsonProperty("remaining_downloads")]
         public int RemainingDownloads { get; set; }
-        [Newtonsoft.Json.JsonProperty("reset_time")]
-        public string? ResetTime { get; set; }
-        [Newtonsoft.Json.JsonProperty("reset_time_utc")]
-        public System.DateTimeOffset ResetTimeUtc { get; set; }
+        [Newtonsoft.Json.JsonProperty("username")]
+        public string? Username { get; set; }
     }
 }
 namespace MovieCollection.OpenSubtitles

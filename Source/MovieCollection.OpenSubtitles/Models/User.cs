@@ -4,6 +4,9 @@
 
     public class User
     {
+        [JsonProperty("allowed_translations")]
+        public int AllowedTranslations { get; set; }
+
         [JsonProperty("allowed_downloads")]
         public int AllowedDownloads { get; set; }
 

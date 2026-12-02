@@ -336,9 +336,9 @@
                 parameters.Add("type", search.Type);
             }
 
-            if (search.UserId.HasValue)
+            if (search.UploaderId.HasValue)
             {
-                parameters.Add("user_id", search.UserId);
+                parameters.Add("uploader_id", search.UploaderId);
             }
 
             if (search.Year.HasValue)
@@ -374,9 +374,19 @@
                 parameters.Add("query", search.Query);
             }
 
+            if (!string.IsNullOrWhiteSpace(search.QueryMatch))
+            {
+                parameters.Add("query_match", search.QueryMatch);
+            }
+
             if (search.FeatureId.HasValue)
             {
                 parameters.Add("feature_id", search.FeatureId);
+            }
+
+            if (search.FullSearch.HasValue)
+            {
+                parameters.Add("full_search", search.FullSearch);
             }
 
             if (search.ImdbId.HasValue)

@@ -124,15 +124,15 @@ Start:
 
             var result = await _service.GetUserInformationAsync(_token);
 
+            Console.WriteLine($"AllowedTranslations: {result.Response.Data.AllowedTranslations}");
             Console.WriteLine($"AllowedDownloads: {result.Response.Data.AllowedDownloads}");
             Console.WriteLine($"Level: {result.Response.Data.Level}");
             Console.WriteLine($"UserId: {result.Response.Data.UserId}");
             Console.WriteLine($"ExtInstalled: {result.Response.Data.ExtInstalled}");
             Console.WriteLine($"Vip: {result.Response.Data.Vip}");
-            Console.WriteLine($"ResetTimeUtc: {result.Response.Data.ResetTimeUtc}");
-            Console.WriteLine($"ResetTime: {result.Response.Data.ResetTime}");
             Console.WriteLine($"DownloadsCount: {result.Response.Data.DownloadsCount}");
             Console.WriteLine($"RemainingDownloads: {result.Response.Data.RemainingDownloads}");
+            Console.WriteLine($"Username: {result.Response.Data.Username}");
             Console.WriteLine();
         }
 

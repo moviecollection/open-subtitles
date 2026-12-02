@@ -16,5 +16,11 @@
 
         [JsonProperty("remaining")]
         public int Remaining { get; set; }
+
+        [JsonProperty("reset_time")]
+        public string? ResetTime { get; set; }
+
+        [JsonProperty("reset_time_utc")]
+        public DateTimeOffset? ResetTimeUtc { get; set; }
     }
 }

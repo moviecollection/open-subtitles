@@ -10,6 +10,9 @@ namespace MovieCollection.OpenSubtitles.Models
         [JsonProperty("total_count")]
         public int TotalCount { get; set; }
 
+        [JsonProperty("per_page")]
+        public int PerPage { get; set; }
+
         [JsonProperty("page")]
         public int Page { get; set; }
     }
