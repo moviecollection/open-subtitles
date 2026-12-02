@@ -3,7 +3,7 @@
     using System;
     using Newtonsoft.Json;
 
-    public class Download
+    public class Download : Response
     {
         [JsonProperty("link")]
         public Uri? Link { get; set; }
@@ -16,8 +16,5 @@
 
         [JsonProperty("remaining")]
         public int Remaining { get; set; }
-
-        [JsonProperty("message")]
-        public string? Message { get; set; }
     }
 }

@@ -45,9 +45,9 @@
         /// </summary>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Result<SubtitleFormats>>> GetSubtitleFormatsAsync(CancellationToken cancellationToken = default)
+        public Task<HttpResponse<DataResponse<SubtitleFormats>>> GetSubtitleFormatsAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<Result<SubtitleFormats>>("/api/v1/infos/formats", null, null, cancellationToken);
+            return GetJsonAsync<DataResponse<SubtitleFormats>>("/api/v1/infos/formats", null, null, cancellationToken);
         }
 
         /// <summary>
@@ -58,14 +58,14 @@
         /// <param name="token">User token created in the login endpoint.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Result<UserDetails>>> GetUserInformationAsync(string token, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<DataResponse<UserDetails>>> GetUserInformationAsync(string token, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(token))
             {
                 throw new ArgumentException($"'{nameof(token)}' cannot be null or whitespace.", nameof(token));
             }
 
-            return GetJsonAsync<Result<UserDetails>>("/api/v1/infos/user", null, token, cancellationToken);
+            return GetJsonAsync<DataResponse<UserDetails>>("/api/v1/infos/user", null, token, cancellationToken);
         }
 
         /// <summary>
@@ -73,9 +73,9 @@
         /// </summary>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Result<List<SubtileLanguage>>>> GetSubtitleLanguagesAsync(CancellationToken cancellationToken = default)
+        public Task<HttpResponse<ListResponse<SubtileLanguage>>> GetSubtitleLanguagesAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<Result<List<SubtileLanguage>>>("/api/v1/infos/languages", null, null, cancellationToken);
+            return GetJsonAsync<ListResponse<SubtileLanguage>>("/api/v1/infos/languages", null, null, cancellationToken);
         }
 
         /// <summary>
@@ -118,7 +118,7 @@
         /// <param name="type">The type (movie or tvshow).</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Result<List<AttributeResult<FeaturePopular>>>>> GetPopularFeaturesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<ListResponse<AttributeResult<FeaturePopular>>>> GetPopularFeaturesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
@@ -132,7 +132,7 @@
                 parameters.Add("type", type);
             }
 
-            return GetJsonAsync<Result<List<AttributeResult<FeaturePopular>>>>("/api/v1/discover/popular", parameters, null, cancellationToken);
+            return GetJsonAsync<ListResponse<AttributeResult<FeaturePopular>>>("/api/v1/discover/popular", parameters, null, cancellationToken);
         }
 
         /// <summary>
@@ -142,7 +142,7 @@
         /// <param name="type">The type (movie or tvshow).</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<AttributeResult<Subtitle>>>> GetLatestSubtitlesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> GetLatestSubtitlesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
@@ -156,7 +156,7 @@
                 parameters.Add("type", type);
             }
 
-            return GetJsonAsync<PagedResult<AttributeResult<Subtitle>>>("/api/v1/discover/latest", parameters, null, cancellationToken);
+            return GetJsonAsync<PagedResponse<AttributeResult<Subtitle>>>("/api/v1/discover/latest", parameters, null, cancellationToken);
         }
 
         /// <summary>
@@ -167,7 +167,7 @@
         /// <param name="type">The type (movie or tvshow).</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<AttributeResult<Subtitle>>>> GetMostDownloadedSubtitlesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> GetMostDownloadedSubtitlesAsync(IList<string>? languages = null, string? type = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
@@ -181,7 +181,7 @@
                 parameters.Add("type", type);
             }
 
-            return GetJsonAsync<PagedResult<AttributeResult<Subtitle>>>("/api/v1/discover/most_downloaded", parameters, null, cancellationToken);
+            return GetJsonAsync<PagedResponse<AttributeResult<Subtitle>>>("/api/v1/discover/most_downloaded", parameters, null, cancellationToken);
         }
 
         /// <summary>
@@ -220,7 +220,7 @@
         /// <param name="search">An instance of <see cref="NewSubtitleSearch"/>.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<AttributeResult<Subtitle>>>> SearchSubtitlesAsync(NewSubtitleSearch search, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResponse<AttributeResult<Subtitle>>>> SearchSubtitlesAsync(NewSubtitleSearch search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -344,7 +344,7 @@
                 parameters.Add("year", search.Year);
             }
 
-            return GetJsonAsync<PagedResult<AttributeResult<Subtitle>>>("/api/v1/subtitles", parameters, null, cancellationToken);
+            return GetJsonAsync<PagedResponse<AttributeResult<Subtitle>>>("/api/v1/subtitles", parameters, null, cancellationToken);
         }
 
         /// <summary>
@@ -358,7 +358,7 @@
         /// <param name="search">An instance of <see cref="NewFeatureSearch"/>.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Result<List<AttributeResult<FeatureSearch>>>>> SearchFeaturesAsync(NewFeatureSearch search, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<ListResponse<AttributeResult<FeatureSearch>>>> SearchFeaturesAsync(NewFeatureSearch search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -397,7 +397,7 @@
                 parameters.Add("year", search.Year);
             }
 
-            return GetJsonAsync<Result<List<AttributeResult<FeatureSearch>>>>("/api/v1/features", parameters, null, cancellationToken);
+            return GetJsonAsync<ListResponse<AttributeResult<FeatureSearch>>>("/api/v1/features", parameters, null, cancellationToken);
         }
 
         /// <summary>
@@ -438,6 +438,7 @@
         }
 
         private async Task<HttpResponse<T>> DeleteAsync<T>(string requestUrl, string token, CancellationToken cancellationToken)
+            where T : Response
         {
             string url = _options.ApiAddress + requestUrl;
             using var request = new HttpRequestMessage(HttpMethod.Delete, url);
@@ -447,6 +448,7 @@
         }
 
         private async Task<HttpResponse<T>> PostJsonAsync<T>(string requestUrl, object obj, string? token, CancellationToken cancellationToken)
+            where T : Response
         {
             string url = _options.ApiAddress + requestUrl;
 
@@ -460,6 +462,7 @@
         }
 
         private async Task<HttpResponse<T>> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters, string? token, CancellationToken cancellationToken)
+            where T : Response
         {
             string url = _options.ApiAddress + requestUrl;
 
@@ -475,6 +478,7 @@
         }
 
         private async Task<HttpResponse<T>> SendRequestAsync<T>(HttpRequestMessage request, string? token, CancellationToken cancellationToken)
+            where T : Response
         {
             request.Headers.Add("Api-Key", _options.ApiKey);
 

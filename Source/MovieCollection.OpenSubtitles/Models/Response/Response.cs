@@ -8,6 +8,6 @@
         public string? Message { get; set; }
 
         [JsonProperty("status")]
-        public int Status { get; set; }
+        public int? Status { get; set; }
     }
 }

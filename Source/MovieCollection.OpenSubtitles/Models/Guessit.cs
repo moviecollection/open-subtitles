@@ -3,7 +3,7 @@
     using System.Collections.Generic;
     using Newtonsoft.Json;
 
-    public class Guessit
+    public class Guessit : Response
     {
         [JsonProperty("title")]
         public string? Title { get; set; }

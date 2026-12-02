@@ -13,15 +13,19 @@ namespace MovieCollection.OpenSubtitles.Models
         [Newtonsoft.Json.JsonProperty("type")]
         public string? Type { get; set; }
     }
-    public class Download
+    public class DataResponse<T> : MovieCollection.OpenSubtitles.Models.Response
+    {
+        public DataResponse() { }
+        [Newtonsoft.Json.JsonProperty("data")]
+        public T Data { get; set; }
+    }
+    public class Download : MovieCollection.OpenSubtitles.Models.Response
     {
         public Download() { }
         [Newtonsoft.Json.JsonProperty("file_name")]
         public string? FileName { get; set; }
         [Newtonsoft.Json.JsonProperty("link")]
         public System.Uri? Link { get; set; }
-        [Newtonsoft.Json.JsonProperty("message")]
-        public string? Message { get; set; }
         [Newtonsoft.Json.JsonProperty("remaining")]
         public int Remaining { get; set; }
         [Newtonsoft.Json.JsonProperty("requests")]
@@ -135,7 +139,7 @@ namespace MovieCollection.OpenSubtitles.Models
         [Newtonsoft.Json.JsonProperty("year")]
         public int Year { get; set; }
     }
-    public class Guessit
+    public class Guessit : MovieCollection.OpenSubtitles.Models.Response
     {
         public Guessit() { }
         [Newtonsoft.Json.JsonProperty("audio_channels")]
@@ -193,6 +197,12 @@ namespace MovieCollection.OpenSubtitles.Models
         public bool IsSuccessStatusCode { get; }
         public T Response { get; }
         public System.Net.HttpStatusCode StatusCode { get; }
+    }
+    public class ListResponse<T> : MovieCollection.OpenSubtitles.Models.Response
+    {
+        public ListResponse() { }
+        [Newtonsoft.Json.JsonProperty("data")]
+        public System.Collections.Generic.List<T> Data { get; set; }
     }
     public class Login : MovieCollection.OpenSubtitles.Models.Response
     {
@@ -265,12 +275,9 @@ namespace MovieCollection.OpenSubtitles.Models
         public int? UserId { get; set; }
         public int? Year { get; set; }
     }
-    public class PagedResult<T>
-        where T :  class
+    public class PagedResponse<T> : MovieCollection.OpenSubtitles.Models.ListResponse<T>
     {
-        public PagedResult() { }
-        [Newtonsoft.Json.JsonProperty("data")]
-        public System.Collections.Generic.List<T>? Data { get; set; }
+        public PagedResponse() { }
         [Newtonsoft.Json.JsonProperty("page")]
         public int Page { get; set; }
         [Newtonsoft.Json.JsonProperty("total_count")]
@@ -294,14 +301,7 @@ namespace MovieCollection.OpenSubtitles.Models
         [Newtonsoft.Json.JsonProperty("message")]
         public string? Message { get; set; }
         [Newtonsoft.Json.JsonProperty("status")]
-        public int Status { get; set; }
-    }
-    public class Result<T>
-        where T :  class
-    {
-        public Result() { }
-        [Newtonsoft.Json.JsonProperty("data")]
-        public T Data { get; set; }
+        public int? Status { get; set; }
     }
     public class Season
     {
@@ -444,17 +444,17 @@ namespace MovieCollection.OpenSubtitles
     public class OpenSubtitlesService
     {
         public OpenSubtitlesService(System.Net.Http.HttpClient httpClient, MovieCollection.OpenSubtitles.OpenSubtitlesOptions options) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> GetLatestSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> GetMostDownloadedSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeaturePopular>>>>> GetPopularFeaturesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResponse<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> GetLatestSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResponse<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> GetMostDownloadedSubtitlesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.ListResponse<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeaturePopular>>>> GetPopularFeaturesAsync(System.Collections.Generic.IList<string>? languages = null, string? type = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Download>> GetSubtitleForDownloadAsync(MovieCollection.OpenSubtitles.Models.NewDownload download, string? token = null, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<MovieCollection.OpenSubtitles.Models.SubtitleFormats>>> GetSubtitleFormatsAsync(System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.SubtileLanguage>>>> GetSubtitleLanguagesAsync(System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<MovieCollection.OpenSubtitles.Models.UserDetails>>> GetUserInformationAsync(string token, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.DataResponse<MovieCollection.OpenSubtitles.Models.SubtitleFormats>>> GetSubtitleFormatsAsync(System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.ListResponse<MovieCollection.OpenSubtitles.Models.SubtileLanguage>>> GetSubtitleLanguagesAsync(System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.DataResponse<MovieCollection.OpenSubtitles.Models.UserDetails>>> GetUserInformationAsync(string token, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Guessit>> GuessitAsync(string fileName, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Login>> LoginAsync(MovieCollection.OpenSubtitles.Models.NewLogin login, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Response>> LogoutAsync(string token, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.Result<System.Collections.Generic.List<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeatureSearch>>>>> SearchFeaturesAsync(MovieCollection.OpenSubtitles.Models.NewFeatureSearch search, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResult<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> SearchSubtitlesAsync(MovieCollection.OpenSubtitles.Models.NewSubtitleSearch search, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.ListResponse<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.FeatureSearch>>>> SearchFeaturesAsync(MovieCollection.OpenSubtitles.Models.NewFeatureSearch search, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.OpenSubtitles.Models.HttpResponse<MovieCollection.OpenSubtitles.Models.PagedResponse<MovieCollection.OpenSubtitles.Models.AttributeResult<MovieCollection.OpenSubtitles.Models.Subtitle>>>> SearchSubtitlesAsync(MovieCollection.OpenSubtitles.Models.NewSubtitleSearch search, System.Threading.CancellationToken cancellationToken = default) { }
     }
 }
